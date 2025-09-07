@@ -5,6 +5,8 @@ import { ArrowUpToLine } from 'lucide-react'
 import React from 'react'
 import RecentOrdersTable from './recent-orders'
 import TopPurchasedItemsTable from './top-items'
+import SetCookieButton from '@/components/set-cookie-btn'
+import { getSessionValue } from '@/app/api/optimize-test/test-2/route'
 
 export function RecentOrders() {
     return (
@@ -44,7 +46,8 @@ export function WidgetCard({ title, value }) {
 }
 
 
-export default function Dashboard() {
+export default async function Dashboard() {
+   const res = await getSessionValue();
     return (
         <div className='grid grid-cols-12 gap-4'>
             <div className="col-span-6  space-y-4">
@@ -89,6 +92,8 @@ export default function Dashboard() {
             <div className="col-span-4  space-y-4">
                 <TopPurchasedItemsTable />
             </div>
+
+        
         </div>
     )
 }

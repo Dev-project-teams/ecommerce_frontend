@@ -1,3 +1,4 @@
+import { OptimizeTestGet } from "@/app/api/optimize-test/route";
 import ProductTable from "./table";
 
 async function getProducts(page, limit = 5, sortBy = "title", order = "asc", search = "") {
@@ -41,6 +42,9 @@ async function getProducts(page, limit = 5, sortBy = "title", order = "asc", sea
 }
 
 export default async function ProductsPage({ searchParams }) {
+
+  
+
   const page = Number(searchParams?.page || 1);
   const perPage = Number(searchParams?.perPage || 5);
   const sortBy = searchParams?.sortBy || "title";
